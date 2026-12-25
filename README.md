@@ -25,7 +25,12 @@ The backend uses Spring Security and JWT-based authentication to secure REST API
 
 <img width="1282" height="917" alt="Admin Dashboard" src="https://github.com/user-attachments/assets/7ed78318-d395-41d7-850b-babdb71ec7ff" />
 
-### 4. Register Employee
+### 4. Create Employee for Admin Dashboard
+
+<img width="836" height="773" alt="image" src="https://github.com/user-attachments/assets/4da99afe-bb80-43d9-bffb-eb3036e1a5ce" />
+
+
+### 5. Register Employee
 
 <img width="822" height="677" alt="Register Employee" src="https://github.com/user-attachments/assets/587a08cb-e0b4-44a6-a3b4-25e40dfe1b05" />
 
