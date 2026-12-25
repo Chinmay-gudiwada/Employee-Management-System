@@ -11,6 +11,24 @@ The application supports two types of users:
 
 The backend uses Spring Security and JWT-based authentication to secure REST APIs. Refresh tokens are managed using secure HttpOnly cookies, with token rotation and revocation.
 
+## Application Screenshots
+
+### 1. Login Page
+
+ <img width="1797" height="892" alt="image" src="https://github.com/user-attachments/assets/aec8a3bc-7f17-474f-8e27-8b189c1910cf" />
+
+### 2. User Dashboard
+
+ <img width="1165" height="797" alt="image" src="https://github.com/user-attachments/assets/f563f0ba-6537-4116-875c-4e9ab0e8b799" />
+
+### 3. Admin Dashboard
+
+ <img width="1282" height="917" alt="image" src="https://github.com/user-attachments/assets/7ed78318-d395-41d7-850b-babdb71ec7ff" />
+ 
+### 4. Register Employee
+
+ <img width="822" height="677" alt="image" src="https://github.com/user-attachments/assets/587a08cb-e0b4-44a6-a3b4-25e40dfe1b05" />
+
 ## Technologies Used
 
 ### Backend
@@ -318,3 +336,6 @@ The test suite includes service-layer tests using JUnit 5 and Mockito.
 **Chinmay Gudiwada**
 
 Full-stack Employee Management System developed as a hands-on project to strengthen practical knowledge of Java, Spring Boot, REST APIs, Spring Security, React, and MySQL.
+
+
+
