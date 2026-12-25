@@ -15,19 +15,19 @@ The backend uses Spring Security and JWT-based authentication to secure REST API
 
 ### 1. Login Page
 
- <img width="1797" height="892" alt="image" src="https://github.com/user-attachments/assets/aec8a3bc-7f17-474f-8e27-8b189c1910cf" />
+<img width="1797" height="892" alt="Login Page" src="https://github.com/user-attachments/assets/aec8a3bc-7f17-474f-8e27-8b189c1910cf" />
 
 ### 2. User Dashboard
 
- <img width="1165" height="797" alt="image" src="https://github.com/user-attachments/assets/f563f0ba-6537-4116-875c-4e9ab0e8b799" />
+<img width="1165" height="797" alt="User Dashboard" src="https://github.com/user-attachments/assets/f563f0ba-6537-4116-875c-4e9ab0e8b799" />
 
 ### 3. Admin Dashboard
 
- <img width="1282" height="917" alt="image" src="https://github.com/user-attachments/assets/7ed78318-d395-41d7-850b-babdb71ec7ff" />
- 
+<img width="1282" height="917" alt="Admin Dashboard" src="https://github.com/user-attachments/assets/7ed78318-d395-41d7-850b-babdb71ec7ff" />
+
 ### 4. Register Employee
 
- <img width="822" height="677" alt="image" src="https://github.com/user-attachments/assets/587a08cb-e0b4-44a6-a3b4-25e40dfe1b05" />
+<img width="822" height="677" alt="Register Employee" src="https://github.com/user-attachments/assets/587a08cb-e0b4-44a6-a3b4-25e40dfe1b05" />
 
 ## Technologies Used
 
@@ -313,6 +313,28 @@ mvn clean test
 
 The test suite includes service-layer tests using JUnit 5 and Mockito.
 
+## Test Results
+
+The backend test suite was executed successfully using Maven, JUnit 5, and Mockito.
+
+### Test Summary
+
+| Test Class | Tests | Passed | Failed |
+|---|---:|---:|---:|
+| EmployeeApplicationTests | 1 | 1 | 0 |
+| EmployeeServiceTests | 18 | 18 | 0 |
+| **Total** | **19** | **19** | **0** |
+
+**Execution Status: BUILD SUCCESS**
+
+- Total Tests: 19
+- Passed: 19
+- Failed: 0
+- Errors: 0
+- Skipped: 0
+
+All 19 tests passed successfully with zero failures or errors.
+
 ## Security Considerations
 
 - Passwords are stored as BCrypt hashes.
@@ -336,6 +358,3 @@ The test suite includes service-layer tests using JUnit 5 and Mockito.
 **Chinmay Gudiwada**
 
 Full-stack Employee Management System developed as a hands-on project to strengthen practical knowledge of Java, Spring Boot, REST APIs, Spring Security, React, and MySQL.
-
-
-
