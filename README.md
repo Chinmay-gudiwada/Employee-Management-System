@@ -325,6 +325,8 @@ The backend test suite was executed successfully using Maven, JUnit 5, and Mocki
 | EmployeeServiceTests | 18 | 18 | 0 |
 | **Total** | **19** | **19** | **0** |
 
+<img width="1220" height="297" alt="image" src="https://github.com/user-attachments/assets/b85bc75d-0e6d-45c6-a768-9245528de4de" />
+
 **Execution Status: BUILD SUCCESS**
 
 - Total Tests: 19
