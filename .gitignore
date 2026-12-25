@@ -1,0 +1,22 @@
+#Frontend
+Frontend/employeemanagement/node_modules/
+Frontend/employeemanagement/dist/
+Frontend/employeemanagement/.env
+Frontend/employeemanagement/.env.*
+
+#Backend
+Backend/target/
+Backend/.env
+Backend/.env.*
+
+#IDE
+.idea/
+.vscode/
+*.iml
+
+#Operating system
+.DS_Store
+Thumbs.db
+
+#Logs
+*.log
