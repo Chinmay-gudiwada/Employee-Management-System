@@ -1,6 +1,15 @@
 # Employee Management System
 
-A full-stack Employee Management System built using Spring Boot, React, and MySQL. The application provides secure authentication, role-based access control, and employee record management.
+A full-stack Employee Management System built using **Java, Spring Boot, React, and MySQL**. The application provides secure employee authentication, role-based authorization, and employee record management through REST APIs.
+
+## Overview
+
+The application supports two types of users:
+
+- **ADMIN:** Can create, view, update, and delete employee records.
+- **USER:** Can log in and access employee information according to their permissions.
+
+The backend uses Spring Security and JWT-based authentication to secure REST APIs. Refresh tokens are managed using secure HttpOnly cookies, with token rotation and revocation.
 
 ## Technologies Used
 
@@ -8,62 +17,208 @@ A full-stack Employee Management System built using Spring Boot, React, and MySQ
 - Java 21
 - Spring Boot
 - Spring Security
-- Spring Data JPA / Hibernate
+- Spring Data JPA
+- Hibernate
 - MySQL
-- JWT Authentication
+- JWT (JSON Web Token)
 - Maven
-- JUnit and Mockito
+- JUnit 5
+- Mockito
 
 ### Frontend
 - React
 - JavaScript
 - Vite
-- HTML and CSS
+- HTML
+- CSS
+
+### Development Tools
+- Visual Studio Code
+- Postman
+- MySQL Workbench
+- Git and GitHub
 
 ## Features
 
-### Authentication and Security
-- Employee registration and login
-- Password encryption using BCrypt
-- JWT-based access token authentication
-- Refresh token management using HttpOnly cookies
-- Refresh token rotation and revocation
-- Role-based authorization (ADMIN and USER)
-- Protected REST APIs
+### 1. Authentication and Authorization
 
-### Employee Management
-- Create employee records
-- View employee details
-- Update employee information
-- Delete employee records
-- Input validation
-- Duplicate email prevention
+- Employee registration and login.
+- Password hashing using BCrypt.
+- JWT-based access token authentication.
+- Refresh token authentication using HttpOnly cookies.
+- Refresh token rotation.
+- Refresh token storage using SHA-256 hashing.
+- Refresh token revocation during logout.
+- Stateless authentication using Spring Security.
+- Role-based authorization for ADMIN and USER.
+- Protected REST API endpoints.
 
-### Error Handling
-- Global exception handling
-- Validation error responses
-- Appropriate HTTP status codes
+### 2. Employee Management
+
+- Create employee records.
+- Retrieve employee information.
+- Update employee details.
+- Delete employee records.
+- Employee profile retrieval.
+- Role-based access to employee operations.
+
+### 3. Validation and Exception Handling
+
+- Request validation using Jakarta Bean Validation.
+- Email format validation.
+- Required field validation.
+- Salary validation.
+- Password length validation.
+- Duplicate email prevention.
+- Centralized exception handling using `@RestControllerAdvice`.
+- Meaningful HTTP status codes and error responses.
+
+### 4. Frontend
+
+- React-based user interface.
+- Registration and login pages.
+- Role-based dashboards.
+- Admin employee management interface.
+- Employee details view.
+- Create, update, and delete operations.
+- Authentication-aware API requests.
+- Automatic access token refresh when expired.
+- Logout functionality.
+
+### 5. Testing
+
+- Service-layer unit tests using JUnit 5 and Mockito.
+- Mocking repository and security dependencies.
+- Testing registration and login scenarios.
+- Testing employee CRUD operations.
+- Testing validation and exception scenarios.
+
+## Application Architecture
+
+The application follows a layered backend architecture.
+
+```text
+React Frontend
+      |
+      | HTTP Requests / REST APIs
+      |
+Spring Security
+      |
+JWT Authentication Filter
+      |
+Controller Layer
+      |
+Service Layer
+      |
+Repository Layer
+      |
+MySQL Database
+```
+
+### Backend Layers
+
+| Layer | Responsibility |
+|---|---|
+| Controller | Handles HTTP requests and responses |
+| Service | Implements business logic |
+| Repository | Performs database operations |
+| Entity | Represents database tables |
+| DTO | Transfers request and response data |
+| Security | Handles authentication and authorization |
+| Exception | Handles application errors |
+
+## Authentication Flow
+
+1. The employee registers with their details.
+2. The password is hashed using BCrypt before storing it in the database.
+3. During login, the submitted credentials are verified.
+4. The backend generates a JWT access token and a refresh token.
+5. The access token is used to access protected APIs.
+6. The refresh token is stored securely in an HttpOnly cookie, while its hash is stored in the database.
+7. When the access token expires, the frontend requests a new access token using the refresh token.
+8. The refresh token is rotated to improve security.
+9. During logout, the refresh token is revoked.
 
 ## Project Structure
 
 ```text
 Employee-Management-System/
+│
 ├── Backend/
 │   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/example/employee/
+│   │   │   │   ├── Controller/
+│   │   │   │   ├── Service/
+│   │   │   │   ├── Repository/
+│   │   │   │   ├── Entity/
+│   │   │   │   ├── DTO/
+│   │   │   │   ├── Security/
+│   │   │   │   └── Exception/
+│   │   │   └── resources/
+│   │   │       └── application.properties
+│   │   │
+│   │   └── test/
+│   │       └── java/com/example/employee/
+│   │
+│   ├── .env.example
 │   ├── pom.xml
-│   └── .env.example
+│   └── mvnw.cmd
+│
 ├── Frontend/
 │   └── employeemanagement/
 │       ├── src/
+│       ├── public/
 │       ├── package.json
-│       └── ...
+│       └── vite.config.js
+│
 ├── .gitignore
 └── README.md
 ```
 
-## Configuration
+## Prerequisites
 
-The backend requires the following environment variables:
+Install the following before running the application:
+
+- Java 21 or compatible JDK.
+- Maven.
+- Node.js and npm.
+- MySQL Server.
+- Git.
+
+## Setup and Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Chinmay-gudiwada/Employee-Management-System.git
+```
+
+Navigate to the project:
+
+```bash
+cd Employee-Management-System
+```
+
+### 2. Database Configuration
+
+Create the MySQL database:
+
+```sql
+CREATE DATABASE employeedb;
+```
+
+### 3. Backend Configuration
+
+Navigate to the backend directory:
+
+```bash
+cd Backend
+```
+
+Create a local `.env` file using `.env.example` as a reference.
+
+Configure the following environment variables:
 
 ```properties
 DB_URL=jdbc:mysql://localhost:3306/employeedb
@@ -72,46 +227,94 @@ DB_PASSWORD=your_password
 JWT_SECRET=your_base64_jwt_secret
 ```
 
-Create a local `.env` file using `.env.example` as a reference. Do not commit actual credentials or secrets.
+The backend reads these values through environment variables. Spring Boot does not automatically load `.env` files, so export the variables into your terminal environment before starting the application.
 
-## Running the Application
+For Windows PowerShell, load the `.env` file using:
 
-### Backend
+```powershell
+Get-Content .env | ForEach-Object {
+    $line = $_.Trim()
+    if ($line -and -not $line.StartsWith('#')) {
+        $parts = $line -split '=', 2
+        if ($parts.Count -eq 2) {
+            [Environment]::SetEnvironmentVariable(
+                $parts[0].Trim(),
+                $parts[1].Trim(),
+                'Process'
+            )
+        }
+    }
+}
+```
 
-1. Navigate to the Backend directory.
-2. Configure the required environment variables.
-3. Run:
+Run the Spring Boot application:
 
 ```bash
 mvn spring-boot:run
 ```
 
-### Frontend
+Backend default URL:
 
-1. Navigate to the React application directory.
-2. Install dependencies:
+```text
+http://localhost:8080
+```
+
+### 4. Frontend Configuration
+
+Open another terminal and navigate to:
+
+```bash
+cd Frontend/employeemanagement
+```
+
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-3. Start the development server:
+Start the React development server:
 
 ```bash
 npm run dev
 ```
 
-## Testing
+Frontend default URL:
 
-Run backend tests using:
+```text
+http://localhost:5173
+```
+
+## Running Backend Tests
+
+Navigate to the Backend directory and execute:
 
 ```bash
 mvn clean test
 ```
 
-## Future Improvements
+The test suite includes service-layer tests using JUnit 5 and Mockito.
 
-- Deploy backend and frontend
-- Add pagination and sorting
-- Add integration testing
-- Improve application UI and user experience
+## Security Considerations
+
+- Passwords are stored as BCrypt hashes.
+- JWT access tokens are validated using a custom security filter.
+- Refresh tokens are stored as hashes in the database.
+- Refresh tokens are delivered through HttpOnly cookies.
+- Role-based authorization restricts protected operations.
+- Database credentials and JWT secrets are supplied through environment variables.
+- Actual `.env` files must never be committed to version control.
+
+## Future Enhancements
+
+- Deploy the frontend and backend.
+- Add pagination and sorting.
+- Add integration testing.
+- Improve application UI and responsiveness.
+- Add API documentation using Swagger/OpenAPI.
+
+## Author
+
+**Chinmay Gudiwada**
+
+Full-stack Employee Management System developed as a hands-on project to strengthen practical knowledge of Java, Spring Boot, REST APIs, Spring Security, React, and MySQL.
